@@ -1575,3 +1575,215 @@ mainaf-y := \
 	drivers/misc/mediatek/lens/vcm/proprietary/main/common/gt9772af/GT9772AF.o
 
 ccflags-y += $(MAINAF_CFLAGS)
+
+# =============================================================================
+# X6837 (MT6789) LineageOS 24.0 / Linux 6.12 Additional Wired Modules
+# Every source path below exists in this tree and uses per-object CFLAGS.
+# Compile-time validation against ACK 6.12.119 (r536225) must run on x86_64 host.
+# =============================================================================
+
+# Speaker SmartPA (Awinic AW87xxx @ I2C 0x58/0x59, vendor/firmware/aw87xxx_acf.bin)
+AW87XXX_CFLAGS := -I$(DM)/sound/soc/codecs/aw87xxx -DCONFIG_SND_SOC_AW87XXX=1
+obj-m += aw87xxx_main.o
+aw87xxx_main-y := \
+	sound/soc/codecs/aw87xxx/aw87xxx.o \
+	sound/soc/codecs/aw87xxx/aw87xxx_device.o \
+	sound/soc/codecs/aw87xxx/aw87xxx_monitor.o \
+	sound/soc/codecs/aw87xxx/aw87xxx_bin_parse.o \
+	sound/soc/codecs/aw87xxx/aw87xxx_dsp.o \
+	sound/soc/codecs/aw87xxx/aw87xxx_acf_bin.o
+CFLAGS_sound/soc/codecs/aw87xxx/aw87xxx.o := $(AW87XXX_CFLAGS)
+CFLAGS_sound/soc/codecs/aw87xxx/aw87xxx_device.o := $(AW87XXX_CFLAGS)
+CFLAGS_sound/soc/codecs/aw87xxx/aw87xxx_monitor.o := $(AW87XXX_CFLAGS)
+CFLAGS_sound/soc/codecs/aw87xxx/aw87xxx_bin_parse.o := $(AW87XXX_CFLAGS)
+CFLAGS_sound/soc/codecs/aw87xxx/aw87xxx_dsp.o := $(AW87XXX_CFLAGS)
+CFLAGS_sound/soc/codecs/aw87xxx/aw87xxx_acf_bin.o := $(AW87XXX_CFLAGS)
+
+# Front Flashlight (OCP81375, fragment@9)
+OCP81375_CFLAGS := -I$(DM)/drivers/misc/mediatek/flashlight -DCONFIG_MTK_FLASHLIGHT_OCP81375=1
+obj-m += ocp81375.o
+ocp81375-y := \
+	drivers/misc/mediatek/flashlight/flashlights-ocp81375.o
+CFLAGS_drivers/misc/mediatek/flashlight/flashlights-ocp81375.o := $(OCP81375_CFLAGS)
+
+# NXP NFC PN560/PN544/PN553 (/dev/pn553, fragment@26)
+PN560_CFLAGS := -I$(DM)/drivers/nfc/pn560 -DDYNAMIC_DEBUG_MODULE
+obj-m += nfc_i2c.o
+nfc_i2c-y := \
+	drivers/nfc/pn560/common.o \
+	drivers/nfc/pn560/common_ese.o \
+	drivers/nfc/pn560/i2c_drv.o
+CFLAGS_drivers/nfc/pn560/common.o := $(PN560_CFLAGS)
+CFLAGS_drivers/nfc/pn560/common_ese.o := $(PN560_CFLAGS)
+CFLAGS_drivers/nfc/pn560/i2c_drv.o := $(PN560_CFLAGS)
+
+# Connectivity Power Throttling (exports conn_pwr_* for gps_pwr & wlan_drv_gen4m_6789)
+MTK_CONN_PWR_CFLAGS := -I$(DM)/drivers/misc/mediatek/connectivity/power_throttling -I$(DM)/drivers/misc/mediatek/include/mt-plat
+obj-m += mtk_conn_pwr.o
+mtk_conn_pwr-y := \
+	drivers/misc/mediatek/connectivity/power_throttling/adapter.o \
+	drivers/misc/mediatek/connectivity/power_throttling/core.o
+CFLAGS_drivers/misc/mediatek/connectivity/power_throttling/adapter.o := $(MTK_CONN_PWR_CFLAGS)
+CFLAGS_drivers/misc/mediatek/connectivity/power_throttling/core.o := $(MTK_CONN_PWR_CFLAGS)
+
+# Camera Archcounter Timesync & Camera Memory
+CAM_TIMESYNC_CFLAGS := -I$(DM)/drivers/misc/mediatek/cam_timesync
+obj-m += archcounter_timesync.o
+archcounter_timesync-y := \
+	drivers/misc/mediatek/cam_timesync/archcounter_timesync.o
+CFLAGS_drivers/misc/mediatek/cam_timesync/archcounter_timesync.o := $(CAM_TIMESYNC_CFLAGS)
+
+CAMERA_MEM_CFLAGS := -I$(DM)/drivers/dma-buf/heaps -I$(DM)/drivers/misc/mediatek/cameraisp/src/common
+obj-m += camera_mem.o
+camera_mem-y := \
+	drivers/misc/mediatek/camera_mem/camera_mem.o
+CFLAGS_drivers/misc/mediatek/camera_mem/camera_mem.o := $(CAMERA_MEM_CFLAGS)
+
+# Camera EEPROM (custom/cam_cal_list.c contains X6837 sensors)
+CAM_EEPROM_CFLAGS := -I$(DM)/drivers/misc/mediatek/cam_cal/inc -I$(DM)/drivers/misc/mediatek/cam_cal/src/common/v2 -I$(DM)/drivers/misc/mediatek/cam_cal/src/custom -I$(DM)/drivers/misc/mediatek/imgsensor/inc -DCONFIG_MTK_CAM_CAL=1
+obj-m += camera_eeprom.o
+camera_eeprom-y := \
+	drivers/misc/mediatek/cam_cal/src/common/v2/eeprom_driver.o \
+	drivers/misc/mediatek/cam_cal/src/common/v2/eeprom_i2c_common_driver.o \
+	drivers/misc/mediatek/cam_cal/src/common/v2/eeprom_utils.o \
+	drivers/misc/mediatek/cam_cal/src/custom/eeprom_i2c_custom_driver.o \
+	drivers/misc/mediatek/cam_cal/src/custom/cam_cal_list.o
+CFLAGS_drivers/misc/mediatek/cam_cal/src/common/v2/eeprom_driver.o := $(CAM_EEPROM_CFLAGS)
+CFLAGS_drivers/misc/mediatek/cam_cal/src/common/v2/eeprom_i2c_common_driver.o := $(CAM_EEPROM_CFLAGS)
+CFLAGS_drivers/misc/mediatek/cam_cal/src/common/v2/eeprom_utils.o := $(CAM_EEPROM_CFLAGS)
+CFLAGS_drivers/misc/mediatek/cam_cal/src/custom/eeprom_i2c_custom_driver.o := $(CAM_EEPROM_CFLAGS)
+CFLAGS_drivers/misc/mediatek/cam_cal/src/custom/cam_cal_list.o := $(CAM_EEPROM_CFLAGS)
+
+# Camera ISP6s RAW + QoS
+CAM_ISP6S_CFLAGS := -I$(DM)/drivers/misc/mediatek/cameraisp/src/common -I$(DM)/drivers/misc/mediatek/cameraisp/src/isp_6s -I$(DM)/drivers/misc/mediatek/cam_timesync -I$(DM)/drivers/misc/mediatek/mmp -I$(DM)/drivers/misc/mediatek/smi -I$(DM)/drivers/misc/mediatek/mtk-interconnect -I$(DM)/drivers/clk/mediatek -I$(DM)/drivers/iommu -I$(DM)/include/dt-bindings/memory -DENABLE_TIMESYNC_HANDLE
+obj-m += cam_qos.o
+cam_qos-y := \
+	drivers/misc/mediatek/cameraisp/src/isp_6s/cam_qos.o
+CFLAGS_drivers/misc/mediatek/cameraisp/src/isp_6s/cam_qos.o := $(CAM_ISP6S_CFLAGS)
+
+obj-m += camera_isp.o
+camera_isp-y := \
+	drivers/misc/mediatek/cameraisp/src/isp_6s/camera_isp.o
+CFLAGS_drivers/misc/mediatek/cameraisp/src/isp_6s/camera_isp.o := $(CAM_ISP6S_CFLAGS)
+
+# Secondary Camera AF VCM Actuators
+MAIN2AF_CFLAGS := -I$(DM)/drivers/misc/mediatek/lens/vcm/proprietary/main2/inc -I$(DM)/drivers/misc/mediatek/lens/vcm/proprietary/main2/common/lc898212xdaf_f/inc -I$(DM)/drivers/misc/mediatek/lens/vcm/proprietary/main2/common/mot_cancunf_dw9714af/inc -DCONFIG_MTK_LENS=1
+obj-m += main2af.o
+main2af-y := \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/common/ak7371af/AK7371AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/common/ak7374af/AK7374AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/common/aw8601csraf/AW8601CSRAF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/common/bu64748af/bu64748_function.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/common/bu64748af/bu64748af.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/common/dw9718taf/DW9718TAF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/common/gt9772af/GT9772AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/common/lc898212xdaf_f/LC898212XDAF_F.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/common/lc898212xdaf_f/LC89821x_STMV.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/common/lc898217af/LC898217AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/common/lc898217afa/LC898217AFA.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/common/lc898217afb/LC898217AFB.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/common/lc898217afc/LC898217AFC.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/common/mot_cancunf_dw9714af/MOT_CANCUNF_DW9714AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main2/main2_lens.o
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/common/ak7371af/AK7371AF.o := $(MAIN2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/common/ak7374af/AK7374AF.o := $(MAIN2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/common/aw8601csraf/AW8601CSRAF.o := $(MAIN2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/common/bu64748af/bu64748_function.o := $(MAIN2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/common/bu64748af/bu64748af.o := $(MAIN2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/common/dw9718taf/DW9718TAF.o := $(MAIN2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/common/gt9772af/GT9772AF.o := $(MAIN2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/common/lc898212xdaf_f/LC898212XDAF_F.o := $(MAIN2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/common/lc898212xdaf_f/LC89821x_STMV.o := $(MAIN2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/common/lc898217af/LC898217AF.o := $(MAIN2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/common/lc898217afa/LC898217AFA.o := $(MAIN2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/common/lc898217afb/LC898217AFB.o := $(MAIN2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/common/lc898217afc/LC898217AFC.o := $(MAIN2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/common/mot_cancunf_dw9714af/MOT_CANCUNF_DW9714AF.o := $(MAIN2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main2/main2_lens.o := $(MAIN2AF_CFLAGS)
+
+MAIN3AF_CFLAGS := -I$(DM)/drivers/misc/mediatek/lens/vcm/proprietary/main3/inc -DCONFIG_MTK_LENS=1
+obj-m += main3af.o
+main3af-y := \
+	drivers/misc/mediatek/lens/vcm/proprietary/main3/common/ak7371af/AK7371AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main3/common/bu24253af/BU24253AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main3/common/gt9772af/GT9772AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/main3/main3_lens.o
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main3/common/ak7371af/AK7371AF.o := $(MAIN3AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main3/common/bu24253af/BU24253AF.o := $(MAIN3AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main3/common/gt9772af/GT9772AF.o := $(MAIN3AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main3/main3_lens.o := $(MAIN3AF_CFLAGS)
+
+SUBAF_CFLAGS := -I$(DM)/drivers/misc/mediatek/lens/vcm/proprietary/sub/inc -DCONFIG_MTK_LENS=1
+obj-m += subaf.o
+subaf-y := \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub/common/ad5820af/AD5820AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub/common/ad5823af/AD5823AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub/common/ak7345af/AK7345AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub/common/ak7371af/AK7371AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub/common/bu6424af/BU6424AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub/common/bu6429af/BU6429AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub/common/dw9714af/DW9714AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub/common/dw9718af/DW9718AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub/common/dw9814af/DW9814AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub/common/fm50af/FM50AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub/common/lc898212af/LC898212AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub/common/lc898214af/LC898214AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub/common/wv511aaf/WV511AAF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub/sub_lens.o
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub/common/ad5820af/AD5820AF.o := $(SUBAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub/common/ad5823af/AD5823AF.o := $(SUBAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub/common/ak7345af/AK7345AF.o := $(SUBAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub/common/ak7371af/AK7371AF.o := $(SUBAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub/common/bu6424af/BU6424AF.o := $(SUBAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub/common/bu6429af/BU6429AF.o := $(SUBAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub/common/dw9714af/DW9714AF.o := $(SUBAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub/common/dw9718af/DW9718AF.o := $(SUBAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub/common/dw9814af/DW9814AF.o := $(SUBAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub/common/fm50af/FM50AF.o := $(SUBAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub/common/lc898212af/LC898212AF.o := $(SUBAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub/common/lc898214af/LC898214AF.o := $(SUBAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub/common/wv511aaf/WV511AAF.o := $(SUBAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub/sub_lens.o := $(SUBAF_CFLAGS)
+
+SUB2AF_CFLAGS := -I$(DM)/drivers/misc/mediatek/lens/vcm/proprietary/sub2/inc -DCONFIG_MTK_LENS=1
+obj-m += sub2af.o
+sub2af-y := \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub2/common/ak7371af/AK7371AF.o \
+	drivers/misc/mediatek/lens/vcm/proprietary/sub2/sub2_lens.o
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub2/common/ak7371af/AK7371AF.o := $(SUB2AF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/sub2/sub2_lens.o := $(SUB2AF_CFLAGS)
+
+# Voice Wakeup (/dev/vow probed by audio.primary.mediatek.so)
+MTK_VOW_CFLAGS := -I$(DM)/drivers/misc/mediatek/vow -I$(DM)/drivers/misc/mediatek/vow/ver02 -I$(DM)/drivers/misc/mediatek/scp/include
+obj-m += mtk-vow.o
+mtk-vow-y := \
+	drivers/misc/mediatek/vow/ver02/vow.o \
+	drivers/misc/mediatek/vow/ver02/vow_scp.o
+CFLAGS_drivers/misc/mediatek/vow/ver02/vow.o := $(MTK_VOW_CFLAGS)
+CFLAGS_drivers/misc/mediatek/vow/ver02/vow_scp.o := $(MTK_VOW_CFLAGS)
+
+MTK_SCP_VOW_CFLAGS := -I$(DM)/sound/soc/mediatek/common -I$(DM)/sound/soc/mediatek/vow -I$(DM)/drivers/misc/mediatek/vow -I$(DM)/drivers/misc/mediatek/vow/ver02 -I$(DM)/drivers/misc/mediatek/scp/include
+obj-m += mtk-scp-vow.o
+mtk-scp-vow-y := \
+	sound/soc/mediatek/vow/mtk-scp-vow.o
+CFLAGS_sound/soc/mediatek/vow/mtk-scp-vow.o := $(MTK_SCP_VOW_CFLAGS)
+
+# Widevine DRM driver (ro.vendor.mtk_widevine_drm_l1_support=1)
+WIDEVINE_CFLAGS := -I$(DM)/drivers/misc/mediatek/widevine_drm -I$(DM)/drivers/misc/mediatek/trusted_mem/public
+obj-m += widevine_driver.o
+widevine_driver-y := \
+	drivers/misc/mediatek/widevine_drm/widevine_driver.o
+CFLAGS_drivers/misc/mediatek/widevine_drm/widevine_driver.o := $(WIDEVINE_CFLAGS)
+
+# =============================================================================
+# WIP / NOT YET WIRED (require Linux 6.12 API porting on x86_64 build host):
+# - camera_dip_isp6s (drivers/misc/mediatek/cameraisp/dip/isp_6s/camera_dip.c):
+#     unguarded #include <ion.h>, <mtk/ion_drv.h>, <mtk/mtk_ion.h>
+# - camera_fdvt_isp51 (drivers/misc/mediatek/cameraisp/fdvt/5.1/camera_fdvt.c):
+#     uses struct file_operations for proc_create (needs proc_ops) + cmdq_sec_*
+# - camera_rsc_isp60 (drivers/misc/mediatek/cameraisp/rsc/isp_6s/camera_rsc.c):
+#     uses struct file_operations for proc_create (needs proc_ops) + m4u check
+# - fpsgo_v3 / task_turbo / sched: heavy 6.12 scheduler/tracepoint dependencies
+# - device-apc-common / device-apc-mt6789 / isee / mtk_disp_sec / cmdq-sec-drv:
+#     verify full dep chain & symbols on x86_64 build host before enabling
+# =============================================================================
