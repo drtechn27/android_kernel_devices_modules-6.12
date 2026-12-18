@@ -48,4 +48,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-krane-sku176.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-pumpkin.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8516-pumpkin.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt6789-X6837.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt6789-x6837_h897.dtb
+# Note: mt6789-x6837_h897-overlay.dts is a decompiled DTBO (missing /plugin/;,
+# raw __fixups__/__local_fixups__, and phandle 0x00 in fragment@9). Its compilation
+# is attempted/validated inside x6837_kernel_manifest-6.12/build_kernel.sh via dtc/mkdtboimg.
