@@ -622,3 +622,5 @@ int conn_pwr_suspend(void)
 	return 0;
 }
 EXPORT_SYMBOL(conn_pwr_suspend);
+
+MODULE_LICENSE("GPL");
