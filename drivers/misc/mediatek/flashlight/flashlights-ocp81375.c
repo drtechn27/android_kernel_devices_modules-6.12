@@ -279,8 +279,8 @@ static int ocp81375_set_driver(int set)
 			ocp81375_device.ch[0].current_ma = 0;
 			ocp81375_device.ch[1].current_ma = 0;
 
-			if (ocp81375_device.regulator)
-				regulator_enable(ocp81375_device.regulator);
+			if (ocp81375_device.regulator && regulator_enable(ocp81375_device.regulator))
+				pr_err("ocp81375 regulator_enable fail\n");
 			mdelay(3);
 
 			ocp81375_write_reg(ocp81375_device.client, OCP81375_REG_ENABLE, 0x00);
@@ -346,6 +346,7 @@ static int ocp81375_ioctl(unsigned int cmd, unsigned long arg)
 		ocp81375_set_current(channel, ocp81375_device.ch[channel].current_ma);
 		break;
 
+#ifdef FLASH_IOC_SET_CURRENT
 	case FLASH_IOC_SET_CURRENT:
 		if (debug_mask)
 			pr_info("FLASH_IOC_SET_CURRENT(%d): %d\n", channel, fl_arg->arg);
@@ -357,6 +358,7 @@ static int ocp81375_ioctl(unsigned int cmd, unsigned long arg)
 		ocp81375_device.ch[channel].duty = 0;
 		ocp81375_set_current(channel, fl_arg->arg);
 		break;
+#endif
 
 	case FLASH_IOC_SET_ONOFF:
 		if (debug_mask)
@@ -409,10 +411,12 @@ static int ocp81375_ioctl(unsigned int cmd, unsigned long arg)
 		fl_arg->arg = 0;
 		break;
 
+#ifdef FLASH_IOC_GENERATE_DEV_PARA
 	case FLASH_IOC_GENERATE_DEV_PARA:
 		if (debug_mask)
 			pr_info("FLASH_IOC_GENERATE_DEV_PARA(%d): %d\n", channel, fl_arg->arg);
 		break;
+#endif
 
 	default:
 		if (_IOC_NR(cmd) == 254) {
@@ -533,8 +537,8 @@ static int ocp81375_i2c_probe(struct i2c_client *client)
 	ocp81375_device.ch[0].timeout_ms = 100;
 	ocp81375_device.ch[1].timeout_ms = 100;
 
-	if (ocp81375_device.regulator)
-		regulator_enable(ocp81375_device.regulator);
+	if (ocp81375_device.regulator && regulator_enable(ocp81375_device.regulator))
+		pr_err("ocp81375 regulator_enable fail\n");
 	mdelay(3);
 
 	dev_id = ocp81375_read_reg(ocp81375_device.client, OCP81375_REG_DEVICE_ID);

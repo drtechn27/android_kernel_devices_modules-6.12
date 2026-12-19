@@ -223,6 +223,7 @@ mtk-smi-y := drivers/memory/mtk-smi.o
 
 obj-m += mtk_iommu.o
 mtk_iommu-y := drivers/iommu/mtk_iommu.o
+CFLAGS_drivers/iommu/mtk_iommu.o := -DIOMMU_BRING_UP=0
 
 obj-m += mtk-cmdq-drv-ext.o
 mtk-cmdq-drv-ext-y := drivers/misc/mediatek/cmdq/mailbox/mtk-cmdq-mailbox-ext.o \
@@ -749,6 +750,7 @@ mtk_qos-y := \
     drivers/misc/mediatek/qos/mtk_qos_share.o \
     drivers/misc/mediatek/qos/qos-v6893.o \
     drivers/misc/mediatek/qos/mtk_qos_scmi.o
+CFLAGS_drivers/misc/mediatek/qos/mtk_qos_bound.o := -I$(DM)/drivers/misc/mediatek/sspm/v3 -DCONFIG_MTK_TINYSYS_SSPM_SUPPORT=1
 
 obj-m += mcupm.o
 mcupm-y := \
@@ -1574,7 +1576,33 @@ mainaf-y := \
 	drivers/misc/mediatek/lens/vcm/proprietary/main/common/gt9768af/GT9768AF.o \
 	drivers/misc/mediatek/lens/vcm/proprietary/main/common/gt9772af/GT9772AF.o
 
-ccflags-y += $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/main_lens.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/fp5510e2af/FP5510E2AF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/bu6424af/BU6424AF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/bu6429af/BU6429AF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/bu64748af/bu64748_function.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/bu64748af/bu64748af.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/dw9714af/DW9714AF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/dw9800waf/DW9800WAF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/dw9814af/DW9814AF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/dw9718af/DW9718AF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/dw9718saf/DW9718SAF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/dw9718taf/DW9718TAF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/dw9719taf/DW9719TAF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/dw9763af/DW9763AF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/dw9839af/DW9839AF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/gt9764af/GT9764AF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/lc898217af/LC898217AF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/lc898217afa/LC898217AFA.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/lc898217afb/LC898217AFB.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/lc898217afc/LC898217AFC.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/lc898229af/LC898229AF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/wv511aaf/WV511AAF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/ak7371af/AK7371AF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/ak7316af/AK7316AF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/bu64253gwzaf/BU64253GWZAF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/gt9768af/GT9768AF.o := $(MAINAF_CFLAGS)
+CFLAGS_drivers/misc/mediatek/lens/vcm/proprietary/main/common/gt9772af/GT9772AF.o := $(MAINAF_CFLAGS)
 
 # =============================================================================
 # X6837 (MT6789) LineageOS 24.0 / Linux 6.12 Additional Wired Modules
